@@ -1,0 +1,31 @@
+// Seleciona o formulário
+const formulario = document.getElementById("formulario");
+
+// Adiciona o evento submit
+formulario.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+    const email = document.getElementById("email").value;
+    const idade = document.getElementById("idade").value;
+
+    // Validação do nome
+    if (nome.trim() === "") {
+        alert("O nome não pode estar vazio.");
+        return;
+    }
+
+    // Validação do email
+    if (!email.includes("@")) {
+        alert("O email deve conter '@'.");
+        return;
+    }
+
+    // Validação da idade
+    if (idade <= 0) {
+        alert("A idade deve ser maior que 0.");
+        return;
+    }
+
+    alert("Formulário enviado com sucesso!");
+});
